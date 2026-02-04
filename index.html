@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zehra'ya Özel ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, #ffdde1, #ee9ca7);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .buttons {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            z-index: 10;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        #yesBtn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        /* Dökülen Animasyonlar */
+        .particle {
+            position: fixed;
+            top: -50px;
+            font-size: 2rem;
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        #message {
+            display: none;
+            font-size: 3.5rem;
+            color: #fff;
+            background: rgba(214, 51, 132, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            z-index: 20;
+        }
+    </style>
+</head>
+<body>
+
+    <iframe width="0" height="0" src="https://www.youtube.com/embed/S_E2796WteI?autoplay=1" frameborder="0" allow="autoplay"></iframe>
+
+    <div id="mainContent">
+        <h1 id="questionText">Benimle çıkar mısın Zehra? ❤️</h1>
+        <div class="buttons" id="btnContainer">
+            <button id="yesBtn" onclick="celebrate()">Evet</button>
+            <button id="noBtn" onclick="shrinkNo()">Hayır</button>
+        </div>
+    </div>
+
+    <div id="message">İyiki varsın, seni seviyorum çişlim! ❤️</div>
+
+    <script>
+        let noClickCount = 0;
+        let yesFontSize = 1.5;
+        let noFontSize = 1.5;
+
+        function shrinkNo() {
+            noClickCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+
+            // Evet butonunu büyüt
+            yesFontSize += 1.5;
+            yesBtn.style.fontSize = yesFontSize + 'rem';
+            yesBtn.style.padding = (15 + noClickCount * 10) + 'px ' + (30 + noClickCount * 20) + 'px';
+
+            // Hayır butonunu küçült
+            noFontSize -= 0.25;
+            noBtn.style.fontSize = Math.max(noFontSize, 0.1) + 'rem';
+            noBtn.style.padding = Math.max(15 - noClickCount * 2, 5) + 'px';
+
+            if (noClickCount >= 5) {
+                // Hayır butonunu tamamen kaldır ve Evet'i tam ekran yap
+                noBtn.style.display = 'none';
+                yesBtn.style.position = 'fixed';
+                yesBtn.style.top = '0';
+                yesBtn.style.left = '0';
+                yesBtn.style.width = '100vw';
+                yesBtn.style.height = '100vh';
+                yesBtn.style.fontSize = '5rem';
+                yesBtn.style.borderRadius = '0';
+            }
+        }
+
+        function celebrate() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+            
+            // Konfeti etkisini başlat
+            setInterval(createParticle, 100);
+        }
+
+        function createParticle() {
+            const symbols = ['❤️', '🌹', '🌸', '💖', '🌹'];
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            particle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            particle.style.opacity = Math.random();
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 5000);
+        }
+
+        // Başlangıçta da kalp yağdır
+        setInterval(createParticle, 300);
+    </script>
+</body>
+</html>
